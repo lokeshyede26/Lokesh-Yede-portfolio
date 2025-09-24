@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title> Lokesh Yede — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Simple, responsive portfolio template (single file).">
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #94a3b8;
+            --accent: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.03);
+            --maxw: 1100px;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(180deg, var(--bg), #071029 120%);
+            color: #e6eef8
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 28px
+        }
+
+        /* header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        nav a {
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        nav a:hover {
+            color: #fff;
+            background: var(--glass)
+        }
+
+        /* hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 36px
+        }
+
+        .intro h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            margin: 0 0 6px
+        }
+
+        .intro p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+        .cta {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), #06b6d4);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: #061424;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18);
+            border: none;
+            cursor: pointer
+        }
+
+        .btn.outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted)
+        }
+
+        .profile-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 18px;
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+
+        .profile-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px
+        }
+
+        .meta {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .meta .name {
+            font-weight: 700
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* sections */
+        section {
+            margin-bottom: 32px
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 18px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .card {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+
+        .project-img {
+            height: 140px;
+            border-radius: 8px;
+            object-fit: cover;
+            width: 100%;
+            display: block;
+            margin-bottom: 10px
+        }
+
+        .project-title {
+            font-weight: 700;
+            margin-bottom: 6px
+        }
+
+        .project-desc {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 10px
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 8px
+        }
+
+        .link {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            font-weight: 700;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* responsive */
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .profile-card img {
+                height: 200px
+            }
+        }
+
+        @media (max-width:600px) {
+            nav {
+                display: none
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            header {
+                gap: 8px
+            }
+
+            .intro p {
+                font-size: 15px
+            }
+        }
+
+        footer {
+            color: var(--muted);
+            font-size: 14px;
+            padding: 18px 0;
+            text-align: center
+        }
+
+        /* small utilities */
+        .center {
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">LY</div>
+                <div>
+                    <div style="font-weight:800">Lokesh Yede </div>
+                    <div style="font-size:13px;color:var(--muted)">Frontend Developer • Mentor</div>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="intro">
+                    <h1>Hi, I’m Lokesh Yede — I build clean, accessible front-end interfaces.</h1>
+                    <p>I’m a frontend developer with experience in HTML, CSS, JavaScript and React. I enjoy turning
+                        ideas into polished, responsive web apps and mentoring new developers.</p>
+                    <div class="cta">
+                        <button class="btn" onclick="scrollToSection('projects')">See my work</button>
+                        <a class="btn outline" href="#contact">Hire me</a>
+                    </div>
+
+                    <div style="margin-top:22px">
+                        <h2 style="font-size:14px;margin-bottom:8px"> Education </h2>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap">
+                            <div class="pill">BSc (Maths) </div>
+                            <div class="pill"> MCA • (CS) </div>
+                            <div class="pill"> DCA </div>
+                            <div class="pill">Mentor at Programming Ashram</div>
+                            <div class="pill">React & JS projects</div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="profile-card">
+                        <img src="New folder/WhatsApp Image 2025-09-20 at 9.59.17 PM - Copy (2).jpeg" alt="profile">
+                        <div class="meta">
+                            <div>
+                                <div class="name"> Lokesh Yede </div>
+                                <div style="font-size:13px;color:var(--muted)">Frontend Developer</div>
+                            </div>
+                        </div>
+                        <div class="skills">
+                            <div class="pill">HTML</div>
+                            <div class="pill">CSS/SCSS</div>
+                            <div class="pill">JavaScript</div>
+                            <div class="pill">React.js</div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section id="skills">
+                <h2>Skills</h2>
+                <div style="display:flex;gap:18px;flex-wrap:wrap">
+                    <div class="card" style="min-width:200px;flex:1">HTML & Accessibility<br><small
+                            style="color:var(--muted)">Semantic markup, ARIA basics</small></div>
+                    <div class="card" style="min-width:200px;flex:1">CSS & Layouts<br><small
+                            style="color:var(--muted)">Flexbox, Grid, SCSS</small></div>
+                    <div class="card" style="min-width:200px;flex:1">JavaScript & React<br><small
+                            style="color:var(--muted)">ES6+, Hooks, component patterns</small></div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <div class="grid">
+                    <article class="card">
+                        <img class="project-img" src="Capture.PNG" alt="project">
+                        <div class="project-title">tribspnetwork</div>
+                        <div class="project-desc">A responsive single-file portfolio built with modern HTML/CSS and
+                            minimal JS.</div>
+                        <div class="project-actions">
+                            <a class="link" href="https://tribspnetwork.org/">Live</a>
+                            <a class="link" href="https://tribspnetwork.org/">Code</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img class="project-img" src="21.PNG" alt="project2">
+                        <div class="project-title">Takeadmission</div>
+                        <div class="project-desc">Product listing and cart UI using Bootstrap and vanilla JS.</div>
+                        <div class="project-actions">
+                            <a class="link" href="https://takeadmission.com/">Live</a>
+                            <a class="link" href="https://takeadmission.com/">Code</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <img class="project-img" src="31.PNG" alt="project3">
+                        <div class="project-title">Talentcraftindia</div>
+                        <div class="project-desc">A small Todo app demonstrating state management and reusable
+                            components.</div>
+                        <div class="project-actions">
+                            <a class="link" href="https://talentcraftindia.com/index.php">Live</a>
+                            <a class="link" href="https://talentcraftindia.com/index.php">Code</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <div class="card">
+                    <form onsubmit="submitForm(event)" style="display:grid;gap:10px">
+                        <input id="name" name="name" placeholder="Your name" required
+                            style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                        <input id="email" name="email" type="email" placeholder="Email" required
+                            style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                        <textarea id="message" name="message" placeholder="Message" rows="4"
+                            style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                        </textarea>
+
+                        <div style="display:flex;gap:10px">
+                            <button class="btn" type="submit">Send</button>
+                            <a href="./Blue Minimalist Certificate Of Achievement (2).pdf" class="btn outline" download >Download CV</a>
+                            
+                        </div>
+
+                    </form>
+                </div>
+            </section>
+            <div class="container">
+                <h2>Click the button to download your certificate</h2>
+
+                <button class="btn outline bg-light text-dark" type="button" onclick="downloadCertificate()">Download
+                    Certificate</button>
+            </div>
+        </main>
+
+        <footer>Made with ❤️• Available for freelance & mentoring
+            <h5>Name = Lokesh Yede</h5>
+            <h3>Contact us 8959789349</h3>
+        </footer>
+    </div>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const msg = document.getElementById('message').value.trim();
+            if (!name || !email) { return alert('Please fill name and email') }
+            alert('Thanks ' + name + ' — message received! (This template uses client-side demo only)')
+            e.target.reset();
+        }
+
+        function downloadCV() {
+
+            const link = document.createElement('a');
+            link.href = 'https://example.com/';
+            link.target = '_blank';
+            link.click();
+        }
+
+        function downloadCertificate() {
+
+            const link = document.createElement('a');
+            link.href = 'c:\Users\omshreemaa\Downloads\Blue Minimalist Certificate Of Achievement (2).pdf';
+            link.target = 'c:\Users\omshreemaa\Downloads\Blue Minimalist Certificate Of Achievement (2).pdf';
+            link.click();
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
